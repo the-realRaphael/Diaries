@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diaries — Rakib Hassan</title>
+  <meta name="description" content="A quiet, living diary written for her — interactive pages filled with love and the hours spent missing her voice." />
+  <meta name="theme-color" content="#121212" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient light & sunlit dust layer reacting to cursor -->
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Custom cursor (desktop fine-pointer only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Main Editorial Landing View -->
+  <main class="stage" id="stage">
+    <header class="topbar">
+      <a href="#top" class="brand" id="brandLink" data-cursor="home">RAKIB HASSAN</a>
+      <button type="button" class="pulse-btn" id="missPulseBtn" data-cursor="touch" aria-label="Send a quiet thought">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="pulse-text" id="pulseText">Still missing you</span>
+      </button>
+    </header>
+
+    <section class="hero" aria-label="Diaries Index">
+      <!-- Left: Chiaroscuro portrait reacting to cursor -->
+      <div class="portrait-column">
+        <figure class="portrait-stage" id="portraitStage" data-cursor="portrait">
+          <div class="portrait-halo" id="portraitHalo" aria-hidden="true"></div>
+          <div class="portrait-card" id="portraitCard">
+            <img
+              src="assets/portrait.jpg"
+              alt="Portrait bathed in warm sunlight against dark shadow"
+              class="portrait-img"
+              id="portraitImg"
+              width="382"
+              height="428"
+              draggable="false"
+            />
+            <div class="portrait-sheen" id="portraitSheen" aria-hidden="true"></div>
+            <div class="portrait-vignette" aria-hidden="true"></div>
+          </div>
+          <div class="portrait-whisper" id="portraitWhisper" aria-hidden="true">
+            Every quiet room still remembers your laugh.
+          </div>
+        </figure>
+      </div>
+
+      <!-- Right: Editorial alternating sans / italic-serif index -->
+      <nav class="diary-nav" id="diaryNav" aria-label="Diary chapters"></nav>
+    </section>
+
+    <footer class="bottombar">
+      <p class="caption" id="dynamicCaption" aria-live="polite"></p>
+      <p class="meta-right" id="metaRight">© 2026</p>
+    </footer>
+  </main>
+
+  <!-- Editorial Reading Overlay -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true">
+    <div class="reader-backdrop" id="readerBackdrop"></div>
+    <div class="reader-shell" id="readerShell">
+      <div class="reader-progress" id="readerProgress" aria-hidden="true"></div>
+
+      <header class="reader-header">
+        <span class="reader-eyebrow" id="readerEyebrow"></span>
+        <button type="button" class="reader-close" id="readerClose" data-cursor="close" aria-label="Close diary entry">
+          <span>Close</span>
+          <kbd>Esc</kbd>
+        </button>
+      </header>
+
+      <article class="reader-body" id="readerBody">
+        <div class="reader-title-row">
+          <h2 class="reader-title" id="readerTitle"></h2>
+          <span class="reader-index" id="readerIndex"></span>
+        </div>
+        <p class="reader-lead" id="readerLead"></p>
+        <div class="reader-divider" aria-hidden="true"></div>
+        <div class="reader-entries" id="readerEntries"></div>
+        <p class="reader-closing" id="readerClosing"></p>
+        <p class="reader-note" id="readerNote"></p>
+      </article>
+
+      <footer class="reader-footer">
+        <button type="button" class="reader-nav-btn" id="readerPrev" data-cursor="nav">
+          <span class="nav-arrow" aria-hidden="true">←</span>
+          <span class="nav-label" id="readerPrevLabel">Previous</span>
+        </button>
+        <span class="reader-counter" id="readerCounter">01 / 05</span>
+        <button type="button" class="reader-nav-btn" id="readerNext" data-cursor="nav">
+          <span class="nav-label" id="readerNextLabel">Next</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Quiet ripple feedback layer -->
+  <div class="ripple-layer" id="rippleLayer" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
