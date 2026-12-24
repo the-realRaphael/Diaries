@@ -43,6 +43,7 @@
   const readerIndex = document.getElementById("readerIndex");
   const readerLead = document.getElementById("readerLead");
   const readerEntries = document.getElementById("readerEntries");
+  const readerLinkSlot = document.getElementById("readerLinkSlot");
   const readerClosing = document.getElementById("readerClosing");
   const readerNote = document.getElementById("readerNote");
   const readerPrev = document.getElementById("readerPrev");
@@ -86,6 +87,7 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "diary-item";
+    if (section.title.length > 13) btn.classList.add("is-long");
     btn.dataset.style = section.style;
     btn.dataset.id = section.id;
     btn.dataset.cursor = "read";
@@ -465,6 +467,54 @@
       card.appendChild(bodyEl);
       readerEntries.appendChild(card);
     });
+
+    // Optional external link card (e.g. Notion journal)
+    readerLinkSlot.innerHTML = "";
+    if (section.externalLink && section.externalLink.url) {
+      const link = document.createElement("a");
+      link.className = "reader-link-card";
+      link.href = section.externalLink.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.animationDelay = `${0.08 + section.entries.length * 0.08}s`;
+
+      const top = document.createElement("span");
+      top.className = "reader-link-eyebrow";
+      top.textContent = section.externalLink.eyebrow || "External Page";
+
+      const titleRow = document.createElement("span");
+      titleRow.className = "reader-link-title-row";
+
+      const linkTitle = document.createElement("span");
+      linkTitle.className = "reader-link-title";
+      linkTitle.textContent = section.externalLink.title;
+
+      const arrow = document.createElement("span");
+      arrow.className = "reader-link-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+
+      titleRow.appendChild(linkTitle);
+      titleRow.appendChild(arrow);
+
+      const desc = document.createElement("span");
+      desc.className = "reader-link-desc";
+      desc.textContent = section.externalLink.description || "";
+
+      const cta = document.createElement("span");
+      cta.className = "reader-link-cta";
+      cta.textContent = section.externalLink.cta || "Open link";
+
+      link.appendChild(top);
+      link.appendChild(titleRow);
+      if (section.externalLink.description) link.appendChild(desc);
+      link.appendChild(cta);
+
+      link.addEventListener("pointerenter", () => setCursorMode("active", "OPEN"));
+      link.addEventListener("pointerleave", resetCursorMode);
+
+      readerLinkSlot.appendChild(link);
+    }
 
     // Prev / Next labels
     const prevSec = data.sections[(currentSectionIndex - 1 + total) % total];

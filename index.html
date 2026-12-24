@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#121212" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,6 +20,15 @@
   <!-- Custom cursor (desktop fine-pointer only) -->
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <svg class="cursor-heart" viewBox="0 0 32 30" fill="none" aria-hidden="true">
+      <path
+        d="M16 27.2C15.6 26.8 3.2 18.8 3.2 10.1C3.2 5.9 6.5 2.7 10.5 2.7C12.9 2.7 15 3.9 16 5.8C17 3.9 19.1 2.7 21.5 2.7C25.5 2.7 28.8 5.9 28.8 10.1C28.8 18.8 16.4 26.8 16 27.2Z"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
     <span class="cursor-label" id="cursorLabel"></span>
   </div>
 
@@ -41,18 +50,18 @@
           <div class="portrait-card" id="portraitCard">
             <img
               src="assets/portrait.jpg"
-              alt="Portrait bathed in warm sunlight against dark shadow"
+              alt="Black-and-white portrait of her"
               class="portrait-img"
               id="portraitImg"
-              width="382"
-              height="428"
+              width="805"
+              height="1079"
               draggable="false"
             />
             <div class="portrait-sheen" id="portraitSheen" aria-hidden="true"></div>
             <div class="portrait-vignette" aria-hidden="true"></div>
           </div>
           <div class="portrait-whisper" id="portraitWhisper" aria-hidden="true">
-            Every quiet room still remembers your laugh.
+            without you the world is black n white.
           </div>
         </figure>
       </div>
@@ -89,6 +98,7 @@
         <p class="reader-lead" id="readerLead"></p>
         <div class="reader-divider" aria-hidden="true"></div>
         <div class="reader-entries" id="readerEntries"></div>
+        <div class="reader-link-slot" id="readerLinkSlot"></div>
         <p class="reader-closing" id="readerClosing"></p>
         <p class="reader-note" id="readerNote"></p>
       </article>

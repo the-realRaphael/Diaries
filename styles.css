@@ -14,6 +14,8 @@
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-cursive: "Cormorant Garamond", Georgia, serif;
 
   --mx: 50vw;
   --my: 45vh;
@@ -163,28 +165,45 @@ body.reader-open {
 }
 
 .cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.42);
+  width: 38px;
+  height: 36px;
+  margin-left: -19px;
+  margin-top: -18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: rgba(var(--accent-rgb), 0.58);
   transition:
     width 0.38s var(--ease-out),
     height 0.38s var(--ease-out),
     margin 0.38s var(--ease-out),
-    border-color 0.35s ease,
-    background-color 0.35s ease,
+    color 0.35s ease,
+    filter 0.35s ease,
     opacity 0.25s ease;
 }
 
+.cursor-heart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.2));
+  transition: fill 0.35s ease, stroke-width 0.35s ease, transform 0.35s var(--ease-out);
+}
+
+.cursor-heart path {
+  fill: transparent;
+  transition: fill 0.35s ease;
+}
+
 .cursor-label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 5px;
   font-family: var(--font-sans);
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink);
   opacity: 0;
@@ -199,13 +218,16 @@ body.cursor-visible .cursor-ring {
 }
 
 body.cursor-active .cursor-ring {
-  width: 72px;
-  height: 72px;
-  margin-left: -36px;
-  margin-top: -36px;
-  border-color: rgba(var(--accent-rgb), 0.72);
-  background-color: rgba(var(--accent-rgb), 0.08);
-  backdrop-filter: blur(2px);
+  width: 78px;
+  height: 74px;
+  margin-left: -39px;
+  margin-top: -37px;
+  color: rgba(var(--accent-rgb), 0.88);
+  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.28));
+}
+
+body.cursor-active .cursor-heart path {
+  fill: rgba(var(--accent-rgb), 0.1);
 }
 
 body.cursor-active .cursor-label {
@@ -218,16 +240,19 @@ body.cursor-active .cursor-dot {
 }
 
 body.cursor-portrait .cursor-ring {
-  width: 86px;
+  width: 92px;
   height: 86px;
-  margin-left: -43px;
+  margin-left: -46px;
   margin-top: -43px;
-  border-color: rgba(var(--accent-rgb), 0.45);
-  background-color: rgba(var(--accent-rgb), 0.05);
+  color: rgba(var(--accent-rgb), 0.62);
 }
 
-body.cursor-pressing .cursor-ring {
-  transform: scale(0.86);
+body.cursor-portrait .cursor-heart path {
+  fill: rgba(var(--accent-rgb), 0.05);
+}
+
+body.cursor-pressing .cursor-heart {
+  transform: scale(0.84);
 }
 
 @media (pointer: coarse), (hover: none) {
@@ -377,7 +402,7 @@ body.reader-open .stage {
 .portrait-card {
   position: relative;
   z-index: 1;
-  aspect-ratio: 382 / 428;
+  aspect-ratio: 4 / 5;
   width: 100%;
   overflow: hidden;
   background: #0b0a09;
@@ -392,7 +417,7 @@ body.reader-open .stage {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 14%;
   display: block;
   transform: scale(1.07);
   will-change: transform, filter;
@@ -520,6 +545,11 @@ body.reader-open .stage {
   font-weight: 400;
   font-size: clamp(2.55rem, 5.1vw, 4.45rem);
   letter-spacing: -0.025em;
+}
+
+.diary-item.is-long[data-style="sans"] .diary-item-label {
+  font-size: clamp(1.85rem, 3.65vw, 3.25rem);
+  white-space: nowrap;
 }
 
 .diary-item[data-style="serif"] .diary-item-label {
@@ -751,21 +781,22 @@ body.reader-open .stage {
 
 .reader-title {
   margin: 0;
-  font-size: clamp(2.4rem, 5.2vw, 3.85rem);
-  font-weight: 400;
-  line-height: 1.05;
-  color: var(--ink);
-}
-
-.reader-title.is-serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-script);
   font-style: italic;
-  font-size: clamp(2.85rem, 6vw, 4.45rem);
+  font-size: clamp(2.55rem, 5.2vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-shadow: 0 0 28px rgba(var(--accent-rgb), 0.14);
 }
 
+.reader-title.is-serif,
 .reader-title.is-sans {
-  font-family: var(--font-sans);
-  letter-spacing: -0.025em;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: clamp(2.55rem, 5.2vw, 3.85rem);
+  letter-spacing: -0.01em;
 }
 
 .reader-index {
@@ -777,12 +808,14 @@ body.reader-open .stage {
 
 .reader-lead {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-cursive);
   font-style: italic;
-  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
-  line-height: 1.55;
-  color: rgba(242, 238, 232, 0.86);
-  max-width: 58ch;
+  font-size: clamp(1.32rem, 1.9vw, 1.56rem);
+  font-weight: 400;
+  line-height: 1.58;
+  letter-spacing: 0.01em;
+  color: rgba(242, 238, 232, 0.88);
+  max-width: 54ch;
 }
 
 .reader-divider {
@@ -790,6 +823,10 @@ body.reader-open .stage {
   height: 1px;
   background: rgba(var(--accent-rgb), 0.5);
   margin: 28px 0;
+}
+
+.reader-entries:empty {
+  display: none;
 }
 
 .reader-entries {
@@ -822,28 +859,134 @@ body.reader-open .stage {
 
 .entry-heading {
   margin: 0 0 10px;
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 500;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: clamp(1.38rem, 1.85vw, 1.62rem);
+  font-weight: 400;
+  line-height: 1.3;
   color: var(--ink);
   letter-spacing: 0.005em;
 }
 
 .entry-body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: 0.96rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.18rem;
   line-height: 1.75;
-  color: rgba(242, 238, 232, 0.76);
+  letter-spacing: 0.01em;
+  color: rgba(242, 238, 232, 0.84);
+}
+
+.reader-link-slot:empty {
+  display: none;
+}
+
+.reader-link-slot {
+  margin-top: 26px;
+}
+
+.reader-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgb), 0.085) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+  animation: fadeUp 0.65s var(--ease-out) both;
+}
+
+.reader-link-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.78);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgb), 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.reader-link-card:focus-visible {
+  outline: 1px solid rgba(var(--accent-rgb), 0.7);
+  outline-offset: 4px;
+}
+
+.reader-link-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--accent-rgb), 0.85);
+}
+
+.reader-link-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reader-link-title {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: clamp(1.42rem, 2.1vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.reader-link-arrow {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--accent);
+  transition: transform 0.35s var(--ease-out);
+  flex-shrink: 0;
+}
+
+.reader-link-card:hover .reader-link-arrow {
+  transform: translate(4px, -4px);
+}
+
+.reader-link-desc {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: rgba(242, 238, 232, 0.78);
+}
+
+.reader-link-cta {
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .reader-closing {
-  margin: 32px 0 12px;
-  font-family: var(--font-serif);
+  margin: 34px 0 12px;
+  font-family: var(--font-cursive);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: clamp(1.32rem, 1.85vw, 1.55rem);
+  line-height: 1.45;
   color: var(--accent);
+}
+
+.reader-note:empty {
+  display: none;
 }
 
 .reader-note {
@@ -973,6 +1116,11 @@ body.reader-open .stage {
 
   .diary-item[data-style="sans"] .diary-item-label {
     font-size: 2.3rem;
+  }
+
+  .diary-item.is-long[data-style="sans"] .diary-item-label {
+    font-size: 1.85rem;
+    white-space: normal;
   }
 
   .diary-item[data-style="serif"] .diary-item-label {

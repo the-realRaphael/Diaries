@@ -12,5 +12,5 @@ All section titles, subtitles, whispers, and diary entries live in [`content.js`
 - 3D perspective tilt, inner parallax, and dynamic specular sheen on the portrait
 - Magnetic editorial navigation alternating clean sans-serif and italic serif
 - Custom dot & aperture cursor on desktop pointers
-- Slide-in editorial reader with keyboard navigation (`Esc`, `←`, `→`) and shareable section links (`#her`, `#letters`, `#missing-you`, `#memories`, `#always`)
+- Slide-in editorial reader with keyboard navigation (`Esc`, `←`, `→`) and shareable section links (`#her`, `#letters`, `#missing-you`, `#memories`, `#days-without-you`)
 - Respects `prefers-reduced-motion` and touch devices
